@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_4,C_4,C_8$ be the flow series of c4. Write A281180$(n)=(2n-1)![x^{2n-1}]S_4$ for $n\\ge1$, A281181, A281183, A281184$(n)=(2n)![x^{2n}]C_4^k$ with $k=1,2,3$, and A281440$(n)=(2n)![x^{2n}]C_8$. Say that a sequence has least period $P$ from index $i$ modulo $m$ if $x(n+P)\\equiv x(n)\\pmod m$ for all $n\\ge i$ and no positive $P'<P$ is an eventual period. Then: A281180 mod 7 has least period 18 from $n=1$; A281181 mod 10 has least period 8 from $n=0$; A281181 mod 9 has least period 3 from $n=1$; A281181 mod 13 has least period 72 from $n=0$; A281183 and A281184 mod 11 each have least period 25 from $n=1$; A281440 mod 13 has least period 72 from $n=0$. Moreover A281181$(n)\\equiv1\\pmod{12}$ for all $n\\ge0$ and A281184$(n)\\equiv3\\pmod 9$ for all $n\\ge1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Flow series `S_a, C_a` of Section 3: `S' = C^a`, `C' = S C^{a-1}`, `S(0)=0`, `C(0)=1`.\ndef balaFlow (a : ℕ) (S C : PowerSeries ℚ) : Prop :=\n  PowerSeries.derivativeFun S = C ^ a ∧ PowerSeries.derivativeFun C = S * C ^ (a - 1) ∧\n    PowerSeries.constantCoeff S = 0 ∧ PowerSeries.constantCoeff C = 1\n\n-- \"least period `P` from first index `i` modulo `m`\": the shift `P` holds for all `n ≥ i`,\n-- and no positive shift `P' < P` holds eventually.\ndef balaLeastPer (x : ℕ → ℤ) (m P i : ℕ) : Prop :=\n  (∀ n : ℕ, i ≤ n → x (n + P) ≡ x n [ZMOD (m : ℤ)]) ∧\n  ∀ P' : ℕ, 0 < P' → P' < P → ¬ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → x (n + P') ≡ x n [ZMOD (m : ℤ)]\n\n-- Corollary cor:certificates. A281180(n) = (2n-1)! [x^{2n-1}] S_4 (n ≥ 1);\n-- A281181, A281183, A281184 = (2n)! [x^{2n}] C_4^k for k = 1, 2, 3; A281440 = (2n)! [x^{2n}] C_8.\ndef wishpool_target_prop : Prop :=\n  ∀ S4 C4 S8 C8 : PowerSeries ℚ, balaFlow 4 S4 C4 → balaFlow 8 S8 C8 →\n    ∃ a180 a181 a183 a184 a440 : ℕ → ℤ,\n      (∀ n : ℕ, 1 ≤ n →\n        (a180 n : ℚ) = ((2 * n - 1).factorial : ℚ) * PowerSeries.coeff (2 * n - 1) S4) ∧\n      (∀ n : ℕ, (a181 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C4) ∧\n      (∀ n : ℕ, (a183 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C4 ^ 2)) ∧\n      (∀ n : ℕ, (a184 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C4 ^ 3)) ∧\n      (∀ n : ℕ, (a440 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C8) ∧\n      balaLeastPer a180 7 18 1 ∧\n      balaLeastPer a181 10 8 0 ∧\n      balaLeastPer a181 9 3 1 ∧\n      balaLeastPer a181 13 72 0 ∧\n      balaLeastPer a183 11 25 1 ∧\n      balaLeastPer a184 11 25 1 ∧\n      balaLeastPer a440 13 72 0 ∧\n      (∀ n : ℕ, a181 n ≡ 1 [ZMOD 12]) ∧\n      (∀ n : ℕ, 1 ≤ n → a184 n ≡ 3 [ZMOD 9])\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-af26decc10a0ab020cdb97e875bfe2e2a47a638b",
+  "reading": {
+    "en": {
+      "contribution": "Each sequence is realised as a matrix-power sequence on a stable finite truncation of the operator. A Cayley–Hamilton argument shows that, past the starting index, periodicity and least period are decided by a finite computation. The certificates for the listed cases are in the paper's `verify.py`.",
+      "credit": "Proved by Ma and Zhang in this note. The prior proof is Su's Proposition 3.6. The observations were made by Paul Curtz and Peter Bala in OEIS.",
+      "motivation": "The totient-square periods of c1 and c4 are only upper bounds. The OEIS entries and Curtz's observations suggest much shorter exact periods in specific examples, which the paper determines.",
+      "statement": "Let $S_4,C_4,C_8$ be the flow series of c4. Write A281180$(n)=(2n-1)![x^{2n-1}]S_4$ for $n\\ge1$, A281181, A281183, A281184$(n)=(2n)![x^{2n}]C_4^k$ with $k=1,2,3$, and A281440$(n)=(2n)![x^{2n}]C_8$. Say that a sequence has least period $P$ from index $i$ modulo $m$ if $x(n+P)\\equiv x(n)\\pmod m$ for all $n\\ge i$ and no positive $P'<P$ is an eventual period. Then: A281180 mod 7 has least period 18 from $n=1$; A281181 mod 10 has least period 8 from $n=0$; A281181 mod 9 has least period 3 from $n=1$; A281181 mod 13 has least period 72 from $n=0$; A281183 and A281184 mod 11 each have least period 25 from $n=1$; A281440 mod 13 has least period 72 from $n=0$. Moreover A281181$(n)\\equiv1\\pmod{12}$ for all $n\\ge0$ and A281184$(n)\\equiv3\\pmod 9$ for all $n\\ge1$.",
+      "title": "Exact least periods and constant residues for the source examples"
+    },
+    "zh": {
+      "contribution": "每个数列被实现为算子在稳定有限截断上的矩阵幂序列。由 Cayley–Hamilton 论证,起始下标之后的周期性与最小周期可由有限计算判定。所列情形的证书在本文的 `verify.py` 中。",
+      "credit": "由 Ma 与 Zhang 在本文中证明。此前的证明见 Su 的命题 3.6。相关观察由 Paul Curtz 与 Peter Bala 在 OEIS 中提出。",
+      "motivation": "c1 与 c4 中的欧拉函数平方周期只是上界。OEIS 条目及 Curtz 的观察表明,在具体例子中精确周期要短得多,本文确定了这些周期。",
+      "statement": "设 $S_4,C_4,C_8$ 为 c4 中的流级数。记 A281180$(n)=(2n-1)![x^{2n-1}]S_4$($n\\ge1$),A281181、A281183、A281184$(n)=(2n)![x^{2n}]C_4^k$($k=1,2,3$),A281440$(n)=(2n)![x^{2n}]C_8$。称数列模 $m$ 从下标 $i$ 起具有最小周期 $P$,若对所有 $n\\ge i$ 有 $x(n+P)\\equiv x(n)\\pmod m$,且没有正整数 $P'<P$ 是最终周期。则:A281180 模 7 从 $n=1$ 起最小周期为 18;A281181 模 10 从 $n=0$ 起最小周期为 8;A281181 模 9 从 $n=1$ 起最小周期为 3;A281181 模 13 从 $n=0$ 起最小周期为 72;A281183 与 A281184 模 11 均从 $n=1$ 起最小周期为 25;A281440 模 13 从 $n=0$ 起最小周期为 72。此外,对所有 $n\\ge0$ 有 A281181$(n)\\equiv1\\pmod{12}$,对所有 $n\\ge1$ 有 A281184$(n)\\equiv3\\pmod 9$。",
+      "title": "来源示例的精确最小周期与常数剩余"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-002552-9690-ExactLeastPeriodsAndConstantResiduesForTheSourceExamples",
+  "review_scope": {
+    "boundary_cases": "First indices included. The column $h$ (matrix size of the certificate) is proof data, not part of the statement.",
+    "correspondence": {
+      "conclusion": "Seven least-period statements (A281180 mod 7: 18 from 1; A281181 mod 10: 8 from 0; mod 9: 3 from 1; mod 13: 72 from 0; A281183, A281184 mod 11: 25 from 1; A281440 mod 13: 72 from 0) and two constant-residue statements.",
+      "correspondence": "The five sequences are encoded by their e.g.f. definitions from the a=4 and a=8 flows, with integer-valued witnesses. The seven table rows are stated as: the shift P holds from the given first index, and no smaller positive shift holds eventually, which is the meaning of 'exact least period'. The two constant-residue statements (A281181≡1 mod 12 for n≥0, A281184≡3 mod 9 for n≥1) are verbatim. The column h is certificate data, so it is correctly omitted.",
+      "definitions": "A281180$(n)=(2n-1)![x^{2n-1}]S_4$ ($n\\ge1$); A281181, A281183, A281184$(n)=(2n)![x^{2n}]C_4^k$, $k=1,2,3$; A281440$(n)=(2n)![x^{2n}]C_8$. 'Least period $P$ from first index $i$ mod $m$': $x(n+P)\\equiv x(n)$ for all $n\\ge i$, and no positive $P'<P$ is an eventual period.",
+      "hypotheses": "Only the flow definitions.",
+      "reviewer": "site-review-4qEoouyy19Cgg899voljet9QHbAcZ94bHj8uoJGUupo",
+      "scope": "Original curated target direct-75cf9064fa0a73db926234f3 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $S_4,C_4,C_8$ be the flow series of c4. Write A281180$(n)=(2n-1)![x^{2n-1}]S_4$ for $n\\ge1$, A281181, A281183, A281184$(n)=(2n)![x^{2n}]C_4^k$ with $k=1,2,3$, and A281440$(n)=(2n)![x^{2n}]C_8$. Say that a sequence has least period $P$ from index $i$ modulo $m$ if $x(n+P)\\equiv x(n)\\pmod m$ for all $n\\ge i$ and no positive $P'<P$ is an eventual period. Then: A281180 mod 7 has least period 18 from $n=1$; A281181 mod 10 has least period 8 from $n=0$; A281181 mod 9 has least period 3 from $n=1$; A281181 mod 13 has least period 72 from $n=0$; A281183 and A281184 mod 11 each have least period 25 from $n=1$; A281440 mod 13 has least period 72 from $n=0$. Moreover A281181$(n)\\equiv1\\pmod{12}$ for all $n\\ge0$ and A281184$(n)\\equiv3\\pmod 9$ for all $n\\ge1$."
+    },
+    "dependencies": "Finite-matrix criterion (Cayley–Hamilton on the stable $h\\times h$ truncation of $\\mathcal B_{d,e}$) and the certificates in verify.py.",
+    "domains": "Integer sequences indexed by naturals; moduli and periods as in the table.",
+    "nonvacuity": "Concrete sequences; e.g. A281181 begins $1,1,13,493\\equiv1\\pmod{12}$.",
+    "preparer": "site-publication-af26decc10a0ab020cdb97e875bfe2e2a47a638b",
+    "reviewer": "site-review-4qEoouyy19Cgg899voljet9QHbAcZ94bHj8uoJGUupo",
+    "source_sha256": "74abf2c589114083b7bc7ba2aa5f7df02cba39ade9729b8df54753cd051388df",
+    "target_digest": "d7b0f5bc5f79d7d942b58f1c73511f66922d01a885fc14c87f9fe84389f3060c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 526, 530–536, 539–540",
+    "path": "README.md",
+    "prior_credit": "Proved by Ma and Zhang in this note. The prior proof is Su's Proposition 3.6. The observations were made by Paul Curtz and Peter Bala in OEIS.",
+    "revision": "af26decc10a0ab020cdb97e875bfe2e2a47a638b",
+    "sha256": "74abf2c589114083b7bc7ba2aa5f7df02cba39ade9729b8df54753cd051388df"
+  },
+  "source_digest": "74abf2c589114083b7bc7ba2aa5f7df02cba39ade9729b8df54753cd051388df",
+  "sources": {
+    "README.md": {
+      "sha256": "74abf2c589114083b7bc7ba2aa5f7df02cba39ade9729b8df54753cd051388df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Flow series `S_a, C_a` of Section 3: `S' = C^a`, `C' = S C^{a-1}`, `S(0)=0`, `C(0)=1`.\ndef balaFlow (a : ℕ) (S C : PowerSeries ℚ) : Prop :=\n  PowerSeries.derivativeFun S = C ^ a ∧ PowerSeries.derivativeFun C = S * C ^ (a - 1) ∧\n    PowerSeries.constantCoeff S = 0 ∧ PowerSeries.constantCoeff C = 1\n\n-- \"least period `P` from first index `i` modulo `m`\": the shift `P` holds for all `n ≥ i`,\n-- and no positive shift `P' < P` holds eventually.\ndef balaLeastPer (x : ℕ → ℤ) (m P i : ℕ) : Prop :=\n  (∀ n : ℕ, i ≤ n → x (n + P) ≡ x n [ZMOD (m : ℤ)]) ∧\n  ∀ P' : ℕ, 0 < P' → P' < P → ¬ ∃ N : ℕ, ∀ n : ℕ, N ≤ n → x (n + P') ≡ x n [ZMOD (m : ℤ)]\n\n-- Corollary cor:certificates. A281180(n) = (2n-1)! [x^{2n-1}] S_4 (n ≥ 1);\n-- A281181, A281183, A281184 = (2n)! [x^{2n}] C_4^k for k = 1, 2, 3; A281440 = (2n)! [x^{2n}] C_8.\ndef wishpool_target_prop : Prop :=\n  ∀ S4 C4 S8 C8 : PowerSeries ℚ, balaFlow 4 S4 C4 → balaFlow 8 S8 C8 →\n    ∃ a180 a181 a183 a184 a440 : ℕ → ℤ,\n      (∀ n : ℕ, 1 ≤ n →\n        (a180 n : ℚ) = ((2 * n - 1).factorial : ℚ) * PowerSeries.coeff (2 * n - 1) S4) ∧\n      (∀ n : ℕ, (a181 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C4) ∧\n      (∀ n : ℕ, (a183 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C4 ^ 2)) ∧\n      (∀ n : ℕ, (a184 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) (C4 ^ 3)) ∧\n      (∀ n : ℕ, (a440 n : ℚ) = ((2 * n).factorial : ℚ) * PowerSeries.coeff (2 * n) C8) ∧\n      balaLeastPer a180 7 18 1 ∧\n      balaLeastPer a181 10 8 0 ∧\n      balaLeastPer a181 9 3 1 ∧\n      balaLeastPer a181 13 72 0 ∧\n      balaLeastPer a183 11 25 1 ∧\n      balaLeastPer a184 11 25 1 ∧\n      balaLeastPer a440 13 72 0 ∧\n      (∀ n : ℕ, a181 n ≡ 1 [ZMOD 12]) ∧\n      (∀ n : ℕ, 1 ≤ n → a184 n ≡ 3 [ZMOD 9])\n",
+    "state": "preparing",
+    "target_digest": "d7b0f5bc5f79d7d942b58f1c73511f66922d01a885fc14c87f9fe84389f3060c"
+  },
+  "target_id": "proposition"
+}
