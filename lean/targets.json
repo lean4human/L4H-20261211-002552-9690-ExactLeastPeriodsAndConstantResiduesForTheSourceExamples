@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-002552-9690-ExactLeastPeriodsAndConstantResiduesForTheSourceExamples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $S_4,C_4,C_8$ be the flow series of c4. Write A281180$(n)=(2n-1)![x^{2n-1}]S_4$ for $n\\ge1$, A281181, A281183, A281184$(n)=(2n)![x^{2n}]C_4^k$ with $k=1,2,3$, and A281440$(n)=(2n)![x^{2n}]C_8$. Say that a sequence has least period $P$ from index $i$ modulo $m$ if $x(n+P)\\equiv x(n)\\pmod m$ for all $n\\ge i$ and no positive $P'<P$ is an eventual period. Then: A281180 mod 7 has least period 18 from $n=1$; A281181 mod 10 has least period 8 from $n=0$; A281181 mod 9 has least period 3 from $n=1$; A281181 mod 13 has least period 72 from $n=0$; A281183 and A281184 mod 11 each have least period 25 from $n=1$; A281440 mod 13 has least period 72 from $n=0$. Moreover A281181$(n)\\equiv1\\pmod{12}$ for all $n\\ge0$ and A281184$(n)\\equiv3\\pmod 9$ for all $n\\ge1$.",
+          "title": "Exact least periods and constant residues for the source examples",
+          "value": "The totient-square periods of c1 and c4 are only upper bounds. The OEIS entries and Curtz's observations suggest much shorter exact periods in specific examples, which the paper determines.\n\nEach sequence is realised as a matrix-power sequence on a stable finite truncation of the operator. A Cayley–Hamilton argument shows that, past the starting index, periodicity and least period are decided by a finite computation. The certificates for the listed cases are in the paper's `verify.py`."
+        },
+        "zh": {
+          "statement": "设 $S_4,C_4,C_8$ 为 c4 中的流级数。记 A281180$(n)=(2n-1)![x^{2n-1}]S_4$($n\\ge1$),A281181、A281183、A281184$(n)=(2n)![x^{2n}]C_4^k$($k=1,2,3$),A281440$(n)=(2n)![x^{2n}]C_8$。称数列模 $m$ 从下标 $i$ 起具有最小周期 $P$,若对所有 $n\\ge i$ 有 $x(n+P)\\equiv x(n)\\pmod m$,且没有正整数 $P'<P$ 是最终周期。则:A281180 模 7 从 $n=1$ 起最小周期为 18;A281181 模 10 从 $n=0$ 起最小周期为 8;A281181 模 9 从 $n=1$ 起最小周期为 3;A281181 模 13 从 $n=0$ 起最小周期为 72;A281183 与 A281184 模 11 均从 $n=1$ 起最小周期为 25;A281440 模 13 从 $n=0$ 起最小周期为 72。此外,对所有 $n\\ge0$ 有 A281181$(n)\\equiv1\\pmod{12}$,对所有 $n\\ge1$ 有 A281184$(n)\\equiv3\\pmod 9$。",
+          "title": "来源示例的精确最小周期与常数剩余",
+          "value": "c1 与 c4 中的欧拉函数平方周期只是上界。OEIS 条目及 Curtz 的观察表明,在具体例子中精确周期要短得多,本文确定了这些周期。\n\n每个数列被实现为算子在稳定有限截断上的矩阵幂序列。由 Cayley–Hamilton 论证,起始下标之后的周期性与最小周期可由有限计算判定。所列情形的证书在本文的 `verify.py` 中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 526, 530–536, 539–540",
+        "path": "README.md",
+        "prior_credit": "Proved by Ma and Zhang in this note. The prior proof is Su's Proposition 3.6. The observations were made by Paul Curtz and Peter Bala in OEIS.",
+        "revision": "af26decc10a0ab020cdb97e875bfe2e2a47a638b",
+        "sha256": "74abf2c589114083b7bc7ba2aa5f7df02cba39ade9729b8df54753cd051388df"
+      },
+      "state": "preparing",
+      "target_digest": "d7b0f5bc5f79d7d942b58f1c73511f66922d01a885fc14c87f9fe84389f3060c"
+    }
+  }
 }
